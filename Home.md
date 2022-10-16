@@ -21,7 +21,10 @@ According to the WordPress documentation (https://codex.wordpress.org/XML-RPC_Su
 
 `Note that in this tutorial/cheatsheet the domain “example.com” is actually an example and can be replaced with your specific target.`
 
-## Dorks for finding potential targets
+## Searching for XML-RPC servers on WordPress:
+Ensure you are targeting a WordPress site.
+
+Dorks for finding potential targets
 I would like to add that any illegal action is your own, and I can not be held responsible for your actions against a vulnerable target. Test only where you are allowed to do so. Go for the public, known bug bounties and earn your respect within the community.
 
 That’s being said, during bug bounties or penetration testing assessments I had to identify all vulnerable WordPress targets on all subdomains following the rule *.example.com. In this specific case I relied on Google dorks in order to fast discovery all potential targets:
@@ -30,11 +33,6 @@ inurl:"/xmlrpc.php?rsd" + scoping restrictions
 intitle:"WordPress" inurl:"readme.html" + scoping restrictions = general wordpress detection
 allinurl:"wp-content/plugins/" + scoping restrictions = general wordpress detection
 ~~~
-
-## Searching for XML-RPC servers on WordPress:
-### Steps to check:
-
-Ensure you are targeting a WordPress site.
 Ensure you have access to the xmlrpc.php file. In general, it is found at https://example.com/xmlrpc.php and would reply to a GET request with: XML-RPC server accepts POST requests only.
 It will be pointless to target an XML-RPC server which is disabled/hardcoded/tampered/not working. Therefore, we will check its functionality by sending the following request:
 Post Request:
