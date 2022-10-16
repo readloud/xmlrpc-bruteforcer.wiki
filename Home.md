@@ -1,8 +1,8 @@
 # Exploiting the xmlrpc.php on all WordPress versions
 
-XML RPC DDOS attack, port scanning, xmlrpc.php, wordpress
+## XML RPC DDOS attack, port scanning, xmlrpc.php, wordpress
 
-## XML-RPC on WordPress is actually an API that allows developers who make 3rd party application and services the ability to interact to your WordPress site. The XML-RPC API that WordPress provides several key functionalities that include:
+XML-RPC on WordPress is actually an API that allows developers who make 3rd party application and services the ability to interact to your WordPress site. The XML-RPC API that WordPress provides several key functionalities that include:
 
 *Publish a post
 *Edit a post
