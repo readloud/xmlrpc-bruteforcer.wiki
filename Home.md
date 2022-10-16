@@ -24,15 +24,6 @@ According to the WordPress documentation (https://codex.wordpress.org/XML-RPC_Su
 ## Searching for XML-RPC servers on WordPress:
 Ensure you are targeting a WordPress site.
 
-Dorks for finding potential targets
-I would like to add that any illegal action is your own, and I can not be held responsible for your actions against a vulnerable target. Test only where you are allowed to do so. Go for the public, known bug bounties and earn your respect within the community.
-
-That’s being said, during bug bounties or penetration testing assessments I had to identify all vulnerable WordPress targets on all subdomains following the rule *.example.com. In this specific case I relied on Google dorks in order to fast discovery all potential targets:
-~~~
-inurl:"/xmlrpc.php?rsd" + scoping restrictions
-intitle:"WordPress" inurl:"readme.html" + scoping restrictions = general wordpress detection
-allinurl:"wp-content/plugins/" + scoping restrictions = general wordpress detection
-~~~
 Ensure you have access to the xmlrpc.php file. In general, it is found at https://example.com/xmlrpc.php and would reply to a GET request with: XML-RPC server accepts POST requests only.
 It will be pointless to target an XML-RPC server which is disabled/hardcoded/tampered/not working. Therefore, we will check its functionality by sending the following request:
 Post Request:
@@ -189,6 +180,7 @@ Content-Type: text/xml; charset=UTF-8
   </params>
 </methodResponse>
 ~~~
+
 ## XML-RPC pingbacks attacks
 In this case, an attacker is able to leverage the default XML-RPC API in order to perform callbacks for the following purposes:
 
@@ -249,7 +241,7 @@ PostBin Output:
 
 XML RPC DDOS attack, port scanning, xmlrpc.php, wordpress
 
-### Brute force attacks
+## Brute force attacks
 Sometimes the only way to bypass request limiting or blocking in a brute force attack against WordPress site is to use the all too forgotten XML-RPC API.
 
 The following request represents the most common brute force attack:
@@ -331,12 +323,21 @@ Content-Type: text/xml; charset=UTF-8
   </params>
 </methodResponse>
 ~~~
+## Dorks for finding potential targets
+I would like to add that any illegal action is your own, and I can not be held responsible for your actions against a vulnerable target. Test only where you are allowed to do so. Go for the public, known bug bounties and earn your respect within the community.
 
+That’s being said, during bug bounties or penetration testing assessments I had to identify all vulnerable WordPress targets on all subdomains following the rule *.example.com. In this specific case I relied on Google dorks in order to fast discovery all potential targets:
+~~~
+inurl:"/xmlrpc.php?rsd" + scoping restrictions
+intitle:"WordPress" inurl:"readme.html" + scoping restrictions = general wordpress detection
+allinurl:"wp-content/plugins/" + scoping restrictions = general wordpress detection
+~~~
 In the above example I tested 4 different credentials sets using a single request. You just have to replace {{ Your Username }} and {{ Your Password }} with your own combinations.
 
 That is it, please comment if I missed something and happy hunting!
 
 Other references:
+
 https://www.wordfence.com/blog/2015/10/should-you-disable-xml-rpc-on-wordpress/
 https://medium.com/@the.bilal.rizwan/wordpress-xmlrpc-php-common-vulnerabilites-how-to-exploit-them-d8d3c8600b32
 https://github.com/1N3/Wordpress-XMLRPC-Brute-Force-Exploit/blob/master/wordpress-xmlrpc-brute-v2.py
